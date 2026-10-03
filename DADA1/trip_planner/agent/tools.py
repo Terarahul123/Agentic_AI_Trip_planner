@@ -201,7 +201,7 @@ def find_events(city: str, date: str = "", category: str = "") -> str:
         params["localStartDateTime"] = f"{date}T00:00:00"
         params["localEndDateTime"] = f"{date}T23:59:59"
     else:
-        today = datetime.now(timezone.utc)
+        today = datetime.utcnow()
         params["startDateTime"] = today.strftime("%Y-%m-%dT%H:%M:%SZ")
         params["endDateTime"] = (today + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
